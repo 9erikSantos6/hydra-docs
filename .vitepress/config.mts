@@ -13,11 +13,18 @@ export default defineConfig({
         items: [{ text: "What is Hydra Launcher?", link: "/" }],
       },
       {
-        text: "Guides",
+        text: "User Guides",
         items: [
           { text: "Getting started", link: "/getting-started" },
           { text: "Download sources", link: "/download-sources" },
           { text: "Custom themes", link: "/themes" },
+        ],
+      },
+      {
+        text: "Developer Documentation",
+        items: [
+          { text: "Developer Guide", link: "/developer-guide" },
+          { text: "Architecture", link: "/architecture" },
         ],
       },
     ],

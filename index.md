@@ -12,3 +12,14 @@ With Hydra you can:
 - Unlock achievements
 - Navigate through a rich catalogue with a powerful suggestion algorithm
 - Discover new games that you haven't played before
+
+## Documentation
+
+### For Users
+If you're looking to use Hydra Launcher, check out our [Getting Started](./getting-started.md) guide.
+
+### For Developers
+Complete developer documentation is available:
+
+- **[Developer Guide](./developer-guide.md)** - Setup, development workflow, and contribution guidelines
+- **[Architecture](./architecture.md)** - System architecture and design patterns
