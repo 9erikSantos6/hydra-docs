@@ -155,8 +155,6 @@ class AchievementWatcherManager {
 - Image processing
 - System process listing
 
-#### Architecture
-
 ```python
 Flask API (main.py)
     ├── TorrentDownloader (libtorrent)
@@ -165,8 +163,6 @@ Flask API (main.py)
 ```
 
 ## IPC Communication
-
-### Event Pattern
 
 ```typescript
 // Main Process - Registration
@@ -191,16 +187,12 @@ const result = await window.electron.invoke("event-name", ...args);
 
 ## Data Persistence
 
-### LevelDB
-
-Key-value database used to store:
+LevelDB key-value database stores:
 - User preferences
 - Game library
 - Active downloads
 - Achievements
 - Data cache
-
-#### Structure
 
 ```typescript
 // Main database
@@ -212,7 +204,7 @@ downloadsSublevel.put(downloadId, downloadData)
 achievementsSublevel.put(achievementId, achievementData)
 ```
 
-#### Sublevels
+**Sublevels:**
 
 - **games**: Library games
 - **downloads**: Active/paused downloads
@@ -224,8 +216,6 @@ achievementsSublevel.put(achievementId, achievementData)
 
 ## State Management
 
-### Redux Store
-
 ```typescript
 store/
 ├── library-slice        # Game library
@@ -236,7 +226,7 @@ store/
 └── window-slice         # Window state
 ```
 
-### Update Flow
+**Update flow:**
 
 ```
 1. Component dispatches action
@@ -247,22 +237,11 @@ store/
 
 ## External API Integration
 
-### Hydra API
-- User authentication
-- Game catalog
-- Library synchronization
-- Cloud saves
-- Achievements
+**Hydra API:** Authentication, game catalog, library sync, cloud saves, achievements
 
-### Steam API
-- Game information
-- Achievements
-- Play time
+**Steam API:** Game information, achievements, play time
 
-### Real-Debrid / TorBox
-- Premium downloads
-- Torrent cache
-- Streaming
+**Real-Debrid / TorBox:** Premium downloads, torrent cache, streaming
 
 ## Download Flow
 
@@ -347,17 +326,15 @@ Runs every 2 seconds:
 
 ## Security
 
-### Implemented Protections
+**Protections:**
+1. Content Security Policy
+2. Context Isolation
+3. Node Integration disabled in renderer
+4. Preload Script bridge
+5. RPC Authentication
+6. Input Sanitization
 
-1. **Content Security Policy**: Restricts loaded resources
-2. **Context Isolation**: Isolates Electron contexts
-3. **Node Integration**: Disabled in renderer
-4. **Preload Script**: Secure bridge between processes
-5. **RPC Authentication**: Unique password per session
-6. **Input Sanitization**: HTML/input sanitization
-
-### Best Practices
-
+**Best Practices:**
 - Never expose sensitive APIs to renderer
 - Validate all IPC inputs
 - Use HTTPS for external communication
@@ -366,50 +343,29 @@ Runs every 2 seconds:
 
 ## Performance
 
-### Optimizations
+**Optimizations:**
+- Lazy Loading
+- Virtual Lists
+- Memoization
+- Debouncing
+- Web Workers
+- Code Splitting
 
-1. **Lazy Loading**: Components loaded on demand
-2. **Virtual Lists**: Efficient rendering of large lists
-3. **Memoization**: Cache expensive calculations
-4. **Debouncing**: Reduces frequent calls
-5. **Web Workers**: Background processing
-6. **Code Splitting**: Bundle division
-
-### Monitoring
-
-- Electron DevTools
-- Redux DevTools
-- Performance API
-- Structured logs
+**Monitoring:** Electron DevTools, Redux DevTools, Performance API
 
 ## Scalability
 
-### Considerations
-
-1. **Modularization**: Code organized in modules
-2. **Dependency Injection**: Facilitates testing and maintenance
-3. **Event-Driven**: Event-based architecture
-4. **Stateless Services**: Services without shared state
-5. **Database Sharding**: Sublevels for organization
+- Modularization
+- Dependency Injection
+- Event-Driven architecture
+- Stateless Services
+- Database Sharding via sublevels
 
 ## Deployment
 
-### Build Process
+**Build Process:** TypeScript Compilation → Vite Build → Electron Builder → Code Signing → Package Creation
 
-```
-1. TypeScript Compilation
-2. Vite Build (Renderer)
-3. Electron Builder
-4. Code Signing
-5. Package Creation
-6. Upload to Release
-```
-
-### Supported Platforms
-
-- Windows (x64)
-- macOS (x64, arm64)
-- Linux (x64, AppImage, deb, rpm)
+**Supported Platforms:** Windows (x64), macOS (x64, arm64), Linux (x64, AppImage, deb, rpm)
 
 ## Additional Resources
 
